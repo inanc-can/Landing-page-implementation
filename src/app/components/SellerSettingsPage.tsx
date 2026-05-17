@@ -259,40 +259,6 @@ export function SellerSettingsPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="market">
-                      Market Location <span className="text-destructive">*</span>
-                    </Label>
-                    <Select value={market} onValueChange={setMarket}>
-                      <SelectTrigger id="market">
-                        <SelectValue placeholder="Select market" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="grossmarkthalle-sendling">
-                          Großmarkthalle München Sendling
-                        </SelectItem>
-                        <SelectItem value="grossmarkthalle-nord">
-                          Großmarkthalle München Nord
-                        </SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="stand-number">
-                      Stand Number <span className="text-destructive">*</span>
-                    </Label>
-                    <Input
-                      id="stand-number"
-                      value={standNumber}
-                      onChange={(e) => setStandNumber(e.target.value)}
-                      placeholder="e.g., Stand 47, Halle B"
-                    />
-                  </div>
-                </div>
-
                 <div className="space-y-4">
                   <h3 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
                     Address Details
@@ -337,23 +303,16 @@ export function SellerSettingsPage() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <h3 className="font-semibold text-sm uppercase tracking-wide text-muted-foreground">
-                    GPS Coordinates
-                  </h3>
-                  <LocationMap
-                    latitude={latitude}
-                    longitude={longitude}
-                    onLocationChange={(lat, lng) => {
-                      setLatitude(lat);
-                      setLongitude(lng);
-                    }}
-                  />
-                  <p className="text-xs text-muted-foreground flex items-start gap-2">
-                    <MapPin className="h-4 w-4 flex-shrink-0 mt-0.5 text-primary" />
-                    Precise coordinates help buyers navigate directly to your stand location.
-                  </p>
-                </div>
+                  <div className="space-y-2">
+            <Label htmlFor="seller-street">
+              Comment <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="seller-comment"
+              placeholder="e.g., Stand 12, near the flower stall"
+            />
+          </div>
+
               </CardContent>
             </Card>
 

@@ -335,14 +335,13 @@ export function SignUpPage() {
             </div>
           </div>
 
-            <div className="space-y-2">
+          <div className="space-y-2">
             <Label htmlFor="seller-street">
               Comment <span className="text-destructive">*</span>
             </Label>
             <Input
               id="seller-comment"
               placeholder="e.g., Stand 12, near the flower stall"
-              required
             />
           </div>
         </div>
