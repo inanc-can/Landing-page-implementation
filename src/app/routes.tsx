@@ -10,6 +10,8 @@ import { OrderConfirmationPage } from './components/OrderConfirmationPage';
 import { BuyerSettingsPage } from './components/BuyerSettingsPage';
 import { SellerSettingsPage } from './components/SellerSettingsPage';
 import { BuyerNotificationsPage } from './components/BuyerNotificationsPage';
+import { SellerPayoutsPage } from './components/Payments/SellerPayoutsPage';
+import { BuyerPaymentsPage } from './components/Payments/BuyerPaymentsPage';
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +35,14 @@ export const router = createBrowserRouter([
     element: <SellerSettingsPage />,
   },
   {
+    path: '/seller/payouts',
+    element: <SellerPayoutsPage />,
+  },
+  {
+    path: '/seller/payout-history',
+    element: <div className="p-8">Seller payout history (placeholder)</div>,
+  },
+  {
     path: '/buyer/browse',
     element: <BuyerBrowsePage />,
   },
@@ -43,6 +53,14 @@ export const router = createBrowserRouter([
   {
     path: '/buyer/settings',
     element: <BuyerSettingsPage />,
+  },
+  {
+    path: '/buyer/payments',
+    element: <BuyerPaymentsPage />,
+  },
+  {
+    path: '/buyer/payment-history',
+    element: <div className="p-8">Buyer payment history (placeholder)</div>,
   },
   {
     path: '/buyer/notifications',

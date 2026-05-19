@@ -312,3 +312,32 @@ export interface CreateDisputeRequest {
   reason: string;
   evidencePhotos?: string[];
 }
+
+// ============================================================================
+// PAYMENTS & PAYOUTS
+// ============================================================================
+
+export interface PaymentMethod {
+  id: string;
+  userId: string;
+  provider: string; // e.g., 'stripe'
+  providerId: string; // token or provider-managed id (e.g., pm_...)
+  last4: string;
+  brand: string;
+  expMonth: number;
+  expYear: number;
+  isDefault: boolean;
+  createdAt: Date;
+}
+
+export interface PayoutAccount {
+  id: string;
+  sellerId: string;
+  provider: string; // e.g., 'stripe'
+  providerAccountId?: string; // connected account id (e.g., acct_...)
+  ibanLast4?: string;
+  currency?: string;
+  status: 'connected' | 'pending' | 'verification_required' | 'not_connected';
+  createdAt: Date;
+  metadata?: Record<string, string>;
+}

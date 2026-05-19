@@ -5,6 +5,8 @@ import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
+import { AddCardModal } from './Payments/AddCardModal';
+import { usePayments } from '../hooks/usePayments';
 import { Checkbox } from './ui/checkbox';
 import { Slider } from './ui/slider';
 
@@ -57,6 +59,10 @@ export function BuyerSettingsPage() {
   // Subscription
   const [currentPlan, setCurrentPlan] = useState<'free' | 'premium'>('premium');
   const [notifications] = useState(mockNotifications);
+
+  // Payments
+  const { methods, addMethod, removeMethod, setDefault } = usePayments('user_1');
+  const [showAddCard, setShowAddCard] = useState(false);
 
   const toggleCategory = (category: string) => {
     setSelectedCategories(prev =>
@@ -380,6 +386,37 @@ export function BuyerSettingsPage() {
             </Card>
 
             {/* Subscription */}
+            {/* Payment Methods */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Payment Methods</CardTitle>
+                <CardDescription>Manage saved cards and payment methods for your account.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  {methods.map((m) => (
+                    <div key={m.id} className="flex items-center justify-between p-3 border rounded-lg">
+                      <div>
+                        <div className="font-medium">{m.brand} •••• {m.last4}</div>
+                        <div className="text-xs text-muted-foreground">{m.isDefault ? 'Default' : ''}</div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="ghost" onClick={() => removeMethod(m.id)}>Remove</Button>
+                        {!m.isDefault && (
+                          <Button size="sm" onClick={() => setDefault(m.id)}>Set default</Button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex justify-end">
+                  <Button onClick={() => setShowAddCard(true)}>Add Card</Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Subscription */}
             <Card>
               <CardHeader>
                 <CardTitle>Subscription Plan</CardTitle>
@@ -453,6 +490,23 @@ export function BuyerSettingsPage() {
                 Save Changes
               </Button>
             </div>
+            {/* Add Card Modal */}
+            <AddCardModal
+              open={showAddCard}
+              onClose={() => setShowAddCard(false)}
+              onAdd={(m) => {
+                addMethod({
+                  userId: m.userId,
+                  provider: m.provider,
+                  providerId: m.providerId,
+                  last4: m.last4,
+                  brand: m.brand,
+                  expMonth: m.expMonth,
+                  expYear: m.expYear,
+                  isDefault: true,
+                });
+              }}
+            />
           </div>
         </main>
       </div>

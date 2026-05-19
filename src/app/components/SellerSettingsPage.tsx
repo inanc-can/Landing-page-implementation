@@ -348,6 +348,50 @@ export function SellerSettingsPage() {
               </CardContent>
             </Card>
 
+            {/* Payouts (Stripe Connect) */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Payouts</CardTitle>
+                <CardDescription>Configure how you receive seller payouts</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between p-4 border rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                      <span className="text-purple-600 font-bold text-sm">S</span>
+                    </div>
+                    <div>
+                      <p className="font-medium">Stripe Connect</p>
+                      <p className="text-sm text-muted-foreground">Connected • Payouts enabled</p>
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link to="/seller/payouts">Manage</Link>
+                  </Button>
+                </div>
+
+                <div className="space-y-3">
+                  <Label htmlFor="iban">Bank Account (IBAN)</Label>
+                  <Input
+                    id="iban"
+                    placeholder="DE89 3704 0044 0532 0130 00"
+                    defaultValue="DE89 3704 0044 0532 0130 00"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Payouts are processed weekly on Fridays
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                  <div className="flex items-center gap-2">
+                    <Shield className="h-4 w-4 text-green-600" />
+                    <span className="text-sm text-green-900">Payouts are active</span>
+                  </div>
+                  <span className="text-sm font-medium text-green-700">€2,450.00 pending</span>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Notification Settings */}
             <Card>
               <CardHeader>
